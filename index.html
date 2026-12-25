@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Audit Kit — Stop Trusting AI Agents That Say "DONE"</title>
+<style>
+  :root { --bg:#0b0f17; --card:#111827; --line:#1f2937; --text:#e6edf3; --muted:#9ca3af; --blue:#3b82f6; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 3rem 1.25rem; }
+  .pill { display:inline-block; padding:.25rem .75rem; border-radius:999px; background:#1e293b; color:#93c5fd; font-size:.82rem; font-weight:600; margin-bottom:1rem; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height:1.12; margin:0 0 1rem; letter-spacing:-.02em; }
+  p.lead { font-size:1.15rem; color:var(--muted); max-width: 68ch; margin:0 0 1.75rem; }
+  .cta-row { display:flex; gap:.9rem; flex-wrap:wrap; margin-bottom:3rem; }
+  .btn { display:inline-block; padding:.85rem 1.35rem; border-radius:10px; font-weight:700; text-decoration:none; }
+  .btn-primary { background:var(--blue); color:#fff; }
+  .btn-secondary { background:#1f2937; color:var(--text); border:1px solid #374151; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.1rem; margin-bottom:2.5rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.35rem; }
+  .card h3 { margin:.1rem 0 .45rem; font-size:1.1rem; }
+  .price { font-size:2rem; font-weight:800; margin:.2rem 0 .6rem; }
+  ul { margin:.4rem 0 0 1.1rem; padding:0; color:#cbd5e1; }
+  li { margin:.3rem 0; }
+  pre { background:#060910; border:1px solid var(--line); border-radius:10px; padding:1rem; overflow-x:auto; color:#a5d6ff; font-size:.88rem; }
+  .proof { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+  .scorebox { flex:1; min-width:240px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
+  .big { font-size:2.2rem; font-weight:800; }
+  .bad { color:var(--amber); } .good { color:var(--green); }
+  footer { border-top:1px solid var(--line); padding-top:1.5rem; margin-top:2rem; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">Zero-dependency Python &middot; SHA-256 receipts &middot; GitHub Action included</span>
+  <h1>Stop trusting AI agents that say &ldquo;DONE.&rdquo;</h1>
+  <p class="lead">One deterministic command audits any AI-generated README, research report, or agent repo for HTTP 404 hallucinated links, archived dependencies, exposed API keys (redacted), and draft leftovers &mdash; outputting a client-ready Markdown or HTML scorecard.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="mailto:bhavik.n06@gmail.com?subject=Agent%20Audit%20Kit%20%28%2439%29">Get DIY Kit &mdash; $39</a>
+    <a class="btn btn-secondary" href="mailto:bhavik.n06@gmail.com?subject=48h%20AI%20Agent%20Audit%20%28%24497%29">Book 48h Done-For-You Audit &mdash; $497</a>
+  </div>
+
+  <div class="proof">
+    <div class="scorebox">
+      <div style="color:var(--muted);font-size:.82rem;text-transform:uppercase">Real Before Audit (Unverified Agent Draft)</div>
+      <div class="big bad">50/100 NEEDS_FIX</div>
+      <div style="color:var(--muted);font-size:.9rem">1 dead HTTP 404 repo, 6 low-traction refs, caught automatically before publishing.</div>
+    </div>
+    <div class="scorebox">
+      <div style="color:var(--muted);font-size:.82rem;text-transform:uppercase">Real After Verification Gate</div>
+      <div class="big good">80/100 &middot; 0 DEAD &middot; 0 SECRETS</div>
+      <div style="color:var(--muted);font-size:.9rem">Also caught real 404 &amp; archived dependencies across live GitHub OSS repos (zero false positives on <code>sponsors/*</code>, <code>codespaces/badge.svg</code>, or <code>user-attachments/assets</code>).</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>DIY Kit (v1.2)</h3>
+      <div class="price">$39 <span style="font-size:.95rem;color:var(--muted);font-weight:400">one-time</span></div>
+      <ul>
+        <li><code>audit_cli.py</code> (stdlib Python 3.10+, zero pip deps)</li>
+        <li>Executive dark-mode <code>--html</code> scorecard</li>
+        <li>Drop-in GitHub Action (<code>action.yml</code>)</li>
+        <li>Offline unit test suite + sample scorecards</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>48h Done-For-You Audit</h3>
+      <div class="price">$497 <span style="font-size:.95rem;color:var(--muted);font-weight:400">fixed</span></div>
+      <ul>
+        <li>Full reliability &amp; citation audit across your repo/outputs</li>
+        <li>Token-waste, retry-loop &amp; fallback review</li>
+        <li>Prioritized fix list + CI gate setup</li>
+        <li>Free mini-scorecard before you commit</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Drop into GitHub Actions in 6 lines</h2>
+<pre><code>- uses: ./agent-audit-kit
+  with:
+    target: README.md
+    min-stars: "100"
+    fail-on-critical: "true"</code></pre>
+
+  <footer>
+    Questions or want a free mini-scan of your repo? Email <a style="color:#93c5fd" href="mailto:bhavik.n06@gmail.com">bhavik.n06@gmail.com</a>. Built with deterministic verification &mdash; zero LLM guesswork.
+  </footer>
+</div>
+</body>
+</html>
